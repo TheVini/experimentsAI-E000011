@@ -1,0 +1,22 @@
+# E000011-r2. Equal tuning budget per arm: 12 random-search trials with INDEPENDENT draws per arm (own random stream), each trial
+# trained 30 epochs (same length as the final runs; v1 used 15). Stage 1: all 12 trials with tuning seed 1000. Stage 2: the best
+# 3 trials of the arm are re-run with tuning seeds 1001 and 1002 (each seed with its own 45k/5k validation split); the winner is
+# the best mean validation accuracy over the 3 seeds. Every arm tunes exactly 4 hyperparameters (v1: AdamW 3, Muon 4).
+sampler_seed: 20261222
+n_trials: 12
+epochs_tune: 30          # 45k train / 5k validation split
+epochs_final: 30         # full 50k train, evaluated on the 10k test set at the last epoch
+tune_seeds: [1000, 1001, 1002]
+confirm_top: 3
+batch_size: 256
+space:
+  adamw: {lr: [3.0e-4, 1.0e-2], weight_decay: [1.0e-5, 1.0e-1], head_init_mult: [0.1, 3.0], one_minus_beta2: [1.0e-3, 1.0e-1]}
+  muon:  {lr: [2.0e-3, 2.0e-1], weight_decay: [1.0e-5, 1.0e-1], head_init_mult: [0.1, 3.0], aux_lr: [3.0e-4, 1.0e-2]}
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+arms:
+  mlp_adamw:  "full-precision CNN with dense head, AdamW (reference)"
+  mlp_muon:   "same network, Muon on conv2-4 and head matrices, AdamW on the rest"
+  kan_adamw:  "CNN with Wav-KAN head (E000003), AdamW"
+  kan_muon:   "CNN with Wav-KAN head, Muon on conv2-4 and KAN amplitude matrices, AdamW on the rest (incl. KAN translations and scales)"
+  tern_adamw: "absmean-ternary conv2-4 and head (E000007), AdamW"
+  tern_muon:  "absmean-ternary network, Muon on the latent weights, AdamW on the rest"

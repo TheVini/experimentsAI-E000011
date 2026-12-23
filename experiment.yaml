@@ -1,0 +1,140 @@
+id: E000011-r2
+title: Muon vs AdamW with a Wav-KAN head and ternary weights on CIFAR-10 (revised version r2)
+slug: muon-kan-ternary
+status: concluded
+derived_from: E000011
+revision_of:
+  experiment: E000011
+  reason: 'Rigor review of 2026-12-22: Muon had one more tuned hyperparameter than AdamW, one tuning seed, draws shared across
+    arms and a tuning proxy of half the final length.'
+techniques:
+- Muon optimizer
+- Wav-KAN
+- ternary weights
+- straight-through estimator
+references:
+- title: 'Muon-C: Operator-Aligned Muon for Convolutional Kernels (arXiv:2609.09676)'
+  url: https://arxiv.org/abs/2609.09676
+  reason: Muon on conv kernels
+- title: Muon Is Theoretically Wrong For Convolutions, But Empirically Effective (arXiv:2610.07103)
+  url: https://arxiv.org/abs/2610.07103
+  reason: reshape-based Muon
+- title: The Row Normalization Puzzle in Muon (arXiv:2609.39114)
+  url: https://arxiv.org/abs/2609.39114
+  reason: CIFARNet comparison
+- title: The Polar Express (arXiv:2505.16932)
+  url: https://arxiv.org/abs/2505.16932
+  reason: Muon variants on CIFAR ResNets
+- title: Jordan. Muon reference implementation
+  url: https://github.com/KellerJordan/Muon
+  reason: implementation
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-10
+pros:
+- Muon is never worse than AdamW in any family under the stricter protocol (+0.21, +0.42, +0.89 pp)
+- Ternary network gains +0.89 pp (Holm p < 0.0001)
+- Same code and data as v1, so the change isolates the effect of the tuning protocol
+cons:
+- v1's large Wav-KAN-head gain (+1.18 pp) was mostly a tuning effect (now +0.42 pp, equivalent)
+- v1's Muon penalty on ternary reversed sign, so v1's sign was unreliable
+- Seeds vary only initialization, order and augmentation on one CIFAR-10 split; one small CNN; Muon 1.2x slower per run
+potential_benefits: Shows that lightly tuned AdamW baselines overstate optimizer gains; a fair tuning protocol cuts a headline
+  +1.18 pp to +0.42 pp
+fields:
+- optimization
+- image classification
+conclusion: 'With equal tuned hyperparameters, independent draws, full-length tuning and three tuning seeds (one small CNN,
+  CIFAR-10, 30 epochs), Muon gave small gains over AdamW in all three families: +0.21 pp (dense head) and +0.42 pp (Wav-KAN
+  head), both equivalent within ±1 pp, and +0.89 pp on the ternary network (not shown equivalent), so version 1 is not replicated:
+  its +1.18 pp for the Wav-KAN head shrank to +0.42 pp and its -0.59 pp for the ternary network reversed sign'
+concluded_on: '2026-12-23'
+hypothesis:
+  h1: 'Version 1 result holds under a stricter protocol: Muon differs from AdamW by at least 1.0 pp in CIFAR-10 test accuracy
+    for the dense-head CNN (expected: equivalent), the Wav-KAN-head CNN (expected: better, +1.18 pp in v1) and the ternary
+    CNN (expected: slightly worse, -0.59 pp in v1).'
+  h0: Equivalence within 1.0 pp (TOST) or inconclusive.
+  preregistered_on: '2026-12-22'
+  preregistered_commit: fc449ee
+findings:
+- id: F-081
+  kind: negative
+  statement: With equal tuned hyperparameters (4 per arm), independent draws, full-length tuning and 3 tuning seeds, Muon's
+    gain on the CIFAR-10 Wav-KAN-head CNN is +0.42 pp (95% CI [+0.17, +0.67], d = +1.58, Holm p = 0.0052), equivalent within
+    ±1 pp, against +1.18 pp in version 1; 10 seeds; revises F-029.
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-029
+- id: F-082
+  kind: negative
+  statement: 'The Muon effect on the ternary CIFAR-10 CNN reverses sign under the stricter protocol: +0.89 pp (CI [+0.71,
+    +1.06], d = +4.91, Holm p < 0.0001, not equivalent within ±1 pp) against -0.59 pp in version 1, so version 1''s AdamW
+    advantage for ternary training came from the tuning protocol; revises the ternary finding of E000011.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-083
+  kind: negative
+  statement: 'The version 1 pattern that Muon is less sensitive to the sampled configuration disappears when both optimizers
+    get the same tuned hyperparameters: median validation accuracy of the tuning trials is 83.77 (Muon) vs 83.87 (AdamW) for
+    the KAN head, 88.22 vs 88.05 for the dense head and 87.22 vs 86.24 for ternary.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-23'
+    N: 1.5
+    E: 4.0
+    R: 2.5
+    trl: 3
+    A: 2.5
+    C: 3.5
+    justification: &id001
+      N: Muon with INT8/INT6 quantization-aware training is compared with AdamW on language models (arXiv:2605.25966); no
+        search hit combined Muon with ternary weights or a KAN head on CIFAR-10 (2026-12-22, snippet-level, absence not proven).
+        This run is also a revision of our own E000011, so novelty is limited to the stricter protocol.
+      E: 10 seeds per arm, six arms, 12 trials at full length per arm plus 3-seed confirmation of the top 3, Holm and TOST.
+        Muon is better on ternary (+0.89 pp, CI [+0.71, +1.06], d = 4.9, Holm p < 0.0001) and within the margin on dense (+0.21)
+        and KAN (+0.42); the sign of the ternary effect and the size of the KAN effect differ from v1 (1 of 3 verdicts agree).
+        Seeds vary only initialization, order and augmentation on one fixed split.
+      R: Pinned uv.lock, committed code and configs, plan pushed before the first run (commit fc449ee), public dataset, about
+        4 h on one consumer GPU; not run from a clean clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: 'Practical message: with a fair tuning budget Muon gives small gains (+0.2 to +0.9 pp) on a small CIFAR-10 CNN; the
+        large KAN-head gain reported in v1 was mostly a tuning effect.'
+      C: Muon, KANs and ternary networks are all active topics.
+    search_queries: &id002
+    - Muon optimizer ternary quantization-aware training BitNet CIFAR-10 AdamW comparison
+    - Muon optimizer Kolmogorov-Arnold network head convolutional CIFAR-10
+  last_commit:
+    date: '2026-12-23'
+    N: 1.5
+    E: 4.0
+    R: 2.5
+    trl: 3
+    A: 2.5
+    C: 3.5
+    justification: *id001
+    search_queries: *id002
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Muon optimizer
+- Wav-KAN
+- ternary weights
+- straight-through estimator
+- negative results
+- reproducibility
+abstract: 'Version 1 found Muon 1.18 pp better than AdamW for a CIFAR-10 CNN with a Wav-KAN head and 0.59 pp worse for a ternary-weight
+  CNN. Version 1 gave Muon one more tuned hyperparameter and tuned for half the final length with one seed. We repeat it with
+  equal tuned hyperparameters, independent draws, full-length tuning and three tuning seeds for the top candidates, 10 final
+  seeds. Muon is better by +0.21 pp (dense head), +0.42 pp (Wav-KAN head) and +0.89 pp (ternary); only the first two are equivalent
+  within ±1 pp. Version 1 is not replicated: one of three verdicts agrees.'

@@ -1,0 +1,14 @@
+{
+ "arm": "kan_adamw",
+ "seed": 7,
+ "cfg": {
+  "lr": 0.006843024289194243,
+  "weight_decay": 6.096702909890811e-05,
+  "head_init_mult": 0.3100428140255356,
+  "one_minus_beta2": 0.007468251610689734
+ },
+ "acc": 87.2,
+ "train_seconds": 111.13813889100129,
+ "diverged": false,
+ "final_loss": 0.15563979744911194
+}

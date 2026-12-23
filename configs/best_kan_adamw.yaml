@@ -1,0 +1,7 @@
+arm: kan_adamw
+head_init_mult: 0.3100428140255356
+lr: 0.006843024289194243
+one_minus_beta2: 0.007468251610689734
+val_acc_mean3: 87.21999999999998
+val_acc_seed1000: 87.14
+weight_decay: 6.096702909890811e-05

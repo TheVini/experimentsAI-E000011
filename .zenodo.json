@@ -1,0 +1,22 @@
+{
+  "title": "E000011-r2: Muon vs AdamW with a Wav-KAN head and ternary weights on CIFAR-10 (revised version r2)",
+  "upload_type": "dataset",
+  "description": "Version 1 found Muon 1.18 pp better than AdamW for a CIFAR-10 CNN with a Wav-KAN head and 0.59 pp worse for a ternary-weight CNN. Version 1 gave Muon one more tuned hyperparameter and tuned for half the final length with one seed. We repeat it with equal tuned hyperparameters, independent draws, full-length tuning and three tuning seeds for the top candidates, 10 final seeds. Muon is better by +0.21 pp (dense head), +0.42 pp (Wav-KAN head) and +0.89 pp (ternary); only the first two are equivalent within ±1 pp. Version 1 is not replicated: one of three verdicts agrees. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "Muon optimizer",
+    "Wav-KAN",
+    "ternary weights",
+    "straight-through estimator",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-23"
+}

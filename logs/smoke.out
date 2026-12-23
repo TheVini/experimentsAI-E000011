@@ -1,0 +1,6 @@
+mlp_adamw {'acc': 63.42, 'train_seconds': 11.446771838000132, 'diverged': False, 'final_loss': 1.1439099311828613}
+mlp_muon {'acc': 69.06, 'train_seconds': 2.77783049899881, 'diverged': False, 'final_loss': 0.9329097867012024}
+kan_adamw {'acc': 50.32, 'train_seconds': 3.376413396999851, 'diverged': False, 'final_loss': 1.5504474639892578}
+kan_muon {'acc': 57.0, 'train_seconds': 3.7318421579984715, 'diverged': False, 'final_loss': 1.2959098815917969}
+tern_adamw {'acc': 61.88, 'train_seconds': 2.10024467599942, 'diverged': False, 'final_loss': 1.186375617980957}
+tern_muon {'acc': 67.14, 'train_seconds': 2.623135113000899, 'diverged': False, 'final_loss': 1.0027108192443848}

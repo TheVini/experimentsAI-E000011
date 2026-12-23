@@ -1,0 +1,7 @@
+arm: mlp_adamw
+head_init_mult: 0.5428664845262652
+lr: 0.008553540938722114
+one_minus_beta2: 0.0010944691281003771
+val_acc_mean3: 89.3
+val_acc_seed1000: 88.92
+weight_decay: 0.0021005997006324642
