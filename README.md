@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | With equal tuned hyperparameters, independent draws, full-length tuning and three tuning seeds (one small CNN, CIFAR-10, 30 epochs), Muon gave small gains over AdamW in all three families: +0.21 pp (dense head) and +0.42 pp (Wav-KAN head), both equivalent within ±1 pp, and +0.89 pp on the ternary network (not shown equivalent), so version 1 is not replicated: its +1.18 pp for the Wav-KAN head shrank to +0.42 pp and its -0.59 pp for the ternary network reversed sign |
 | Concluded on | 2026-12-23 |
 | Fields that may benefit | optimization, image classification |
-| Relevance at conclusion | 2.60 |
-| Relevance at last commit | 2.60 |
+| Relevance at conclusion | 2.53N 1.5 · E 4 · R 2.5 · T 1.25 · A 2 · C 3.5 |
+| Relevance at last commit | 2.53N 1.5 · E 4 · R 2.5 · T 1.25 · A 2 · C 3.5 |
 | DOI (Zenodo) | [10.5281/zenodo.25579579](https://doi.org/10.5281/zenodo.25579579) (all versions); v1.0.0: [10.5281/zenodo.25579580](https://doi.org/10.5281/zenodo.25579580) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000011](https://huggingface.co/datasets/Vigomba/experimentsAI-E000011) |
 <!-- END:index-row -->
@@ -26,7 +26,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-23 · ERS at conclusion: 2.60 · ERS at last commit: 2.60 · Total processing time: 03:58:44 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000011, whose results stay unchanged as version 1 · Plan pre-registered by commit `fc449ee` (pushed to `origin/exp/E000011-r2` before the first tuning or final run).
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.60 to 2.53 (A 2.5 to 2.0). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-23 · ERS at conclusion: 2.53 · ERS at last commit: 2.53 · Total processing time: 03:58:44 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000011, whose results stay unchanged as version 1 · Plan pre-registered by commit `fc449ee` (pushed to `origin/exp/E000011-r2` before the first tuning or final run).
 
 ## Why this revision exists
 
@@ -124,7 +126,7 @@ Numbers from `scripts/analyze.py` (`results/summary.md`). Test accuracy after th
 
 ## 5. Relevance score
 
-Both dates: 2026-12-23. ERS = **2.60** (N 1.5, E 4.0, R 2.5, TRL 3 → T 1.25, A 2.5, C 3.5).
+Both dates: 2026-12-23. ERS = **2.53** (N 1.5, E 4.0, R 2.5, TRL 3 -> T 1.25, A 2.0, C 3.5). Re-scored on 2026-12-27 (was 2.60): A applicability 2.5 to 2.0.
 
 | Criterion | Score | Justification |
 |---|---|---|
@@ -132,7 +134,7 @@ Both dates: 2026-12-23. ERS = **2.60** (N 1.5, E 4.0, R 2.5, TRL 3 → T 1.25, A
 | E evidence | 4.0 | 10 seeds per arm, six arms, 12 trials at full length per arm plus 3-seed confirmation of the top 3, Holm and TOST. Muon is better on ternary (+0.89 pp, CI [+0.71, +1.06], d = 4.9, Holm p < 0.0001) and within the margin on dense (+0.21) and KAN (+0.42); the sign of the ternary effect and the size of the KAN effect differ from v1 (1 of 3 verdicts agree). Seeds vary only initialization, order and augmentation on one fixed split. |
 | R reproducibility | 2.5 | Pinned uv.lock, committed code and configs, plan pushed before the first run (commit fc449ee), public dataset, about 4 h on one consumer GPU; not run from a clean clone, not bit-deterministic. |
 | T readiness | TRL 3 (T = 1.25) | Experimental proof of concept. |
-| A applicability | 2.5 | Practical message: with a fair tuning budget Muon gives small gains (+0.2 to +0.9 pp) on a small CIFAR-10 CNN; the large KAN-head gain reported in v1 was mostly a tuning effect. |
+| A applicability | 2.0 | Practical message: with a fair tuning budget Muon gives small gains (+0.2 to +0.9 pp) on a small CIFAR-10 CNN; the large KAN-head gain reported in v1 was mostly a tuning effect. Re-scored on 2026-12-27 from 2.5 to 2.0: the large Wav-KAN gain of version 1 was mostly a tuning effect and the revised gains are +0.2 to +0.9 pp on one small CNN, so the practical message is weaker than the 2.5 that version 1 earned. |
 | C timeliness | 3.5 | Muon, KANs and ternary networks are all active topics. |
 
 Search queries: "Muon optimizer ternary quantization-aware training BitNet CIFAR-10 AdamW comparison"; "Muon optimizer Kolmogorov-Arnold network head convolutional CIFAR-10".
@@ -141,19 +143,20 @@ Search queries: "Muon optimizer ternary quantization-aware training BitNet CIFAR
 
 ### 5.1 ERS validation: WARN
 
-`tools/validate_ers.py` run on 2026-12-23: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
-| E000007 | 0.5 | 4.0 | 2.5 | 3 | 1.25 | 3.0 | 4.5 | 2.53 |
 | E000008 | 1.0 | 3.5 | 2.5 | 3 | 1.25 | 2.0 | 4.0 | 2.33 |
+| E000008-r2 | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 2.0 | 4.0 | 2.40 |
 | E000009 | 0.5 | 4.0 | 2.5 | 3 | 1.25 | 1.5 | 2.0 | 2.05 |
 | E000010 | 0.5 | 3.5 | 2.5 | 3 | 1.25 | 1.5 | 3.0 | 2.03 |
 | E000011 | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.5 | 2.60 |
-| **E000011-r2 (this)** | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.5 | 2.60 |
+| **E000011-r2 (this)** | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.0 | 3.5 | 2.53 |
 
 - WARN: T: justification text identical to E000008  [+3 more previous experiments]
-- WARN: same six-score vector as E000011: 1.5/4.0/2.5/3/2.5/3.5 (N/E/R/TRL/A/C)
+- WARN: R: sentence identical to E000008-r2: "not run from a clean clone, not bit-deterministic...."
+- WARN: T: justification text identical to E000008-r2
 
 <!-- END:ers-validation -->
 
