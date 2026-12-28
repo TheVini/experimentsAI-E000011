@@ -16,7 +16,7 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | optimization, image classification |
 | Relevance at conclusion | 2.53N 1.5 · E 4 · R 2.5 · T 1.25 · A 2 · C 3.5 |
 | Relevance at last commit | 2.53N 1.5 · E 4 · R 2.5 · T 1.25 · A 2 · C 3.5 |
-| DOI (Zenodo) | [10.5281/zenodo.25579579](https://doi.org/10.5281/zenodo.25579579) (all versions); v1.0.0: [10.5281/zenodo.25579580](https://doi.org/10.5281/zenodo.25579580) |
+| DOI (Zenodo) | [10.5281/zenodo.25579579](https://doi.org/10.5281/zenodo.25579579) (all versions); v1.0.1: [10.5281/zenodo.25701636](https://doi.org/10.5281/zenodo.25701636); v1.0.0: [10.5281/zenodo.25579580](https://doi.org/10.5281/zenodo.25579580) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000011](https://huggingface.co/datasets/Vigomba/experimentsAI-E000011) |
 <!-- END:index-row -->
 
